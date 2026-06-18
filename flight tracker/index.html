@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1 class="FirstHeading">✈️ Flight Tracker</h1>
+        <p class="firstline">Real-Time Flight Tracking System</p>
+    </header>
+
+    <div id="search-panel">
+            <button id="tabflightnumber">
+                By Flight Number
+            </button>
+
+            <button id="tabroute">
+                By Route
+            </button>
+        </div>
+
+
+        <!-- Flight Number Search -->
+        <div id="flightnumbersearch" style="display: none;">
+
+            <div class="input-group">
+                <label for="flight_iata">
+                    Flight IATA
+                </label>
+
+                <input
+                    type="text"
+                    id="flight_iata"
+                    placeholder="e.g. AI302">
+            </div>
+
+            <button id="searchflightbtn">
+                Search 
+            </button>
+
+        </div>
+
+        <!-- Route Search -->
+        <div id="routesearch" style="display: none;">
+
+            <div class="input-group">
+                <label for="dep_iata">
+                    Departure Airport (IATA)
+                </label>
+
+                <input
+                    type="text"
+                    id="dep_iata"
+                    placeholder="e.g. DEL">
+            </div>
+
+            <div class="input-group">
+                <label for="arr_iata">
+                    Arrival Airport (IATA)
+                </label>
+
+                <input
+                    type="text"
+                    id="arr_iata"
+                    placeholder="e.g. BOM">
+            </div>
+
+            <button id="searchroutebtn">
+                Search 
+            </button>
+        </div>
+
+        <!-- Filter Section -->
+        <div id="filter-section">
+
+            <label for="status-filter">
+                Filter by Status
+            </label>
+
+            <select id="status-filter">
+
+                <option value="all">
+                    All Status
+                </option>
+
+                <option value="scheduled">
+                    Scheduled
+                </option>
+
+                <option value="en-route">
+                    En Route
+                </option>
+
+                <option value="landed">
+                    Landed
+                </option>
+
+                <option value="cancelled">
+                    Cancelled
+                </option>
+
+                <option value="delayed">
+                    Delayed
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Results Section -->
+        <div id="Results">
+
+            <!-- Loader -->
+            <div id="loader" class="hidden">
+                <div class="loader"></div>
+            </div>
+
+            <!-- Default Message -->
+            <div id="message">
+                <p>
+                    Enter your flight details to begin search.
+                </p>
+            </div>
+
+            <!-- Flight Results -->
+            <div id="result-container">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="custom-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <div class="modal-icon">⚠️</div>
+        <h3>Missing Information</h3>
+        <p id="modal-message">Please enter the required flight details.</p>
+        <button id="modal-close-btn">Dismiss</button>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
